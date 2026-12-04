@@ -6,7 +6,7 @@
     "helpers:pinGitHubActionDigests"
   ],
   "commitMessagePrefix": "chore(deps):",
-  "minimumReleaseAge": "3 days",
+  "minimumReleaseAge": "1 day",
   "platformAutomerge": false,
   "ignorePaths": [
     "**/node_modules/**",
@@ -28,12 +28,12 @@
       "automerge": true
     },
     {
-      "description": "Docker Hub serves tag timestamps to anonymous clients only for the first 1000 tags, and ghcr.io serves none, so under the default timestamp-required every image update would wait forever. Apply the 3-day age only when a timestamp exists (renovatebot/renovate#46925). The runner rules below give the base image a release date",
+      "description": "Docker Hub serves tag timestamps to anonymous clients only for the first 1000 tags, and ghcr.io serves none, so under the default timestamp-required every image update would wait forever. Apply the 1-day age only when a timestamp exists (renovatebot/renovate#46925). The runner rules below give the base image a release date",
       "matchDatasources": ["docker"],
       "minimumReleaseAgeBehaviour": "timestamp-optional"
     },
     {
-      "description": "Docker Engine: the Dockerfile pins five packages of the Docker apt repository by exact version in its apt-get install line (dockerfile manager). Renovate cannot tell the repository from the base image, so it is given here, for Ubuntu 24.04 (noble), like the docker.sources file in the Dockerfile. The repository has no release dates, so the 3-day age gate cannot apply. Thus, never automerge: dockerd and containerd run as root next to the secrets of each job, so a person reviews each update and releases it by hand. Placed after the automerge rule so this automerge: false wins. One pull request for all five: docker-ce and docker-ce-cli must have the same version (tests/test_repo.py)",
+      "description": "Docker Engine: the Dockerfile pins five packages of the Docker apt repository by exact version in its apt-get install line (dockerfile manager). Renovate cannot tell the repository from the base image, so it is given here, for Ubuntu 24.04 (noble), like the docker.sources file in the Dockerfile. The repository has no release dates, so the 1-day age gate cannot apply. Thus, never automerge: dockerd and containerd run as root next to the secrets of each job, so a person reviews each update and releases it by hand. Placed after the automerge rule so this automerge: false wins. One pull request for all five: docker-ce and docker-ce-cli must have the same version (tests/test_repo.py)",
       "matchDatasources": ["deb"],
       "matchPackageNames": ["containerd.io", "docker-buildx-plugin", "docker-ce", "docker-ce-cli", "docker-compose-plugin"],
       "registryUrls": ["https://download.docker.com/linux/ubuntu?suite=noble&components=stable&binaryArch=amd64"],
@@ -48,7 +48,7 @@
       "automerge": false
     },
     {
-      "description": "GitHub Actions runner (the FROM line of the Dockerfile): one 'GitHub Actions runner' pull request with two dependencies from the same line, the base image (dockerfile manager, writes tag and digest) and the actions/runner GitHub release (custom manager below), which has the release date that ghcr.io lacks. internalChecksFilter none: the release dependency offers the newest release, as the image does, and renovate/stability-days stays pending until that release is 3 days old; strict would date an older release than the image writes. ignoreUnstable false: ghcr.io also carries GitHub prereleases (2.338.1), so the release dependency must offer them too. Placed after every automerge rule so these three rules win",
+      "description": "GitHub Actions runner (the FROM line of the Dockerfile): one 'GitHub Actions runner' pull request with two dependencies from the same line, the base image (dockerfile manager, writes tag and digest) and the actions/runner GitHub release (custom manager below), which has the release date that ghcr.io lacks. internalChecksFilter none: the release dependency offers the newest release, as the image does, and renovate/stability-days stays pending until that release is 1 day old; strict would date an older release than the image writes. ignoreUnstable false: ghcr.io also carries GitHub prereleases (2.338.1), so the release dependency must offer them too. Placed after every automerge rule so these three rules win",
       "matchPackageNames": ["ghcr.io/actions/actions-runner", "actions/runner"],
       "groupName": "GitHub Actions runner",
       "internalChecksFilter": "none",

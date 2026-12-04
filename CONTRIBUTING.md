@@ -110,8 +110,8 @@ gives the reason for the rule. Renovate keeps these versions current:
 
 | Dependency | Where | What occurs |
 | --- | --- | --- |
-| The runner base image `ghcr.io/actions/actions-runner` | `FROM` line of the `Dockerfile` | One "GitHub Actions runner" pull request. Renovate merges minor, patch and digest updates after CI passes and the GitHub release is 3 days old. Then `auto-release.yml` publishes the next image. Major updates wait for a person. |
-| The five Docker packages | `apt-get install` line of the `Dockerfile` | One "Docker Engine" pull request. It always waits for a person, because the Docker apt repository has no release dates. Thus, the 3-day age gate cannot apply. After the merge, the owner releases the change by hand. |
+| The runner base image `ghcr.io/actions/actions-runner` | `FROM` line of the `Dockerfile` | One "GitHub Actions runner" pull request. Renovate merges minor, patch and digest updates after CI passes and the GitHub release is 1 day old. Then `auto-release.yml` publishes the next image. Major updates wait for a person. |
+| The five Docker packages | `apt-get install` line of the `Dockerfile` | One "Docker Engine" pull request. It always waits for a person, because the Docker apt repository has no release dates. Thus, the 1-day age gate cannot apply. After the merge, the owner releases the change by hand. |
 | The test image `busybox` | `tests/smoke/Dockerfile` | Renovate merges digest and patch updates after CI passes. No release follows. |
 | GitHub Actions | `.github/workflows/` | One "GitHub Actions" pull request. It always waits for a person, because new action code runs with `packages: write` and `id-token: write`. |
 
