@@ -39,10 +39,10 @@ RUN . /etc/os-release \
 # zip, and pigz (faster image layer decompression in dockerd).
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        containerd.io=2.4.2-4~ubuntu.24.04~noble \
+        containerd.io=2.4.3-1~ubuntu.24.04~noble \
         docker-buildx-plugin=0.39.1-1~ubuntu.24.04~noble \
-        docker-ce=5:29.10.1-1~ubuntu.24.04~noble \
-        docker-ce-cli=5:29.10.1-1~ubuntu.24.04~noble \
+        docker-ce=5:29.10.2-1~ubuntu.24.04~noble \
+        docker-ce-cli=5:29.10.2-1~ubuntu.24.04~noble \
         docker-compose-plugin=5.8.1-1~ubuntu.24.04~noble \
         libatomic1 \
         pigz \
